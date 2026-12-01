@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mtn-momo-python"
+dynamic = ["version"]
+description = "Unofficial Python SDK for the MTN Mobile Money (MoMo) API, with verified callbacks and reconciliation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "G2on61" }]
+maintainers = [{ name = "G2on61" }]
+keywords = ["mtn", "momo", "mobile-money", "payments", "africa"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://github.com/G2on61/mtn-momo-python"
+Repository = "https://github.com/G2on61/mtn-momo-python"
+Issues = "https://github.com/G2on61/mtn-momo-python/issues"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "mypy>=1.10",
+    "pytest>=7",
+    "responses>=0.23",
+    "ruff>=0.4",
+    "types-requests>=2.31",
+]
+
+[tool.hatch.version]
+path = "src/mtn_momo/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mtn_momo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+files = ["src/mtn_momo"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
