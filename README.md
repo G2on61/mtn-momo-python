@@ -1,4 +1,4 @@
-# mtn-momo-python
+# mtn-momo-collection
 
 SDK Python **non officiel** pour l'API MTN Mobile Money (MoMo).
 Ce projet n'est ni affilié à MTN, ni approuvé par MTN.
@@ -11,11 +11,13 @@ Ce projet n'est ni affilié à MTN, ni approuvé par MTN.
 
 ## Installation
 
-Python 3.9 ou plus, depuis le dossier du projet :
+Python 3.9 ou plus :
 
 ```bash
-pip install .
+pip install mtn-momo-collection
 ```
+
+Le paquet PyPI s'appelle `mtn-momo-collection`, mais le module Python reste `mtn_momo`.
 
 ## Configuration
 

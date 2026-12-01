@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mtn-momo-python"
+name = "mtn-momo-collection"
 dynamic = ["version"]
 description = "Unofficial Python SDK for the MTN Mobile Money (MoMo) API, with verified callbacks and reconciliation."
 readme = "README.md"
@@ -32,6 +32,7 @@ dependencies = ["requests>=2.28"]
 Homepage = "https://github.com/G2on61/mtn-momo-python"
 Repository = "https://github.com/G2on61/mtn-momo-python"
 Issues = "https://github.com/G2on61/mtn-momo-python/issues"
+PyPI = "https://pypi.org/project/mtn-momo-collection/"
 
 [project.optional-dependencies]
 dev = [
