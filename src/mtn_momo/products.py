@@ -76,6 +76,23 @@ def _party(msisdn: str) -> dict[str, str]:
     return {"partyIdType": "MSISDN", "partyId": _msisdn(msisdn)}
 
 
+def _verify_transaction(
+    transaction: Transaction, *, external_id: str, amount: Amount, currency: str
+) -> None:
+    if transaction.status is not Status.SUCCESSFUL:
+        return
+    try:
+        same_amount = to_decimal(transaction.amount or "") == to_decimal(amount)
+    except ValueError:
+        same_amount = False
+    if not same_amount:
+        raise VerificationError("amount mismatch")
+    if transaction.currency != currency:
+        raise VerificationError("currency mismatch")
+    if transaction.external_id != external_id:
+        raise VerificationError("external_id mismatch")
+
+
 class Collections(_Product):
     name = "collection"
 
@@ -104,17 +121,9 @@ class Collections(_Product):
     ) -> Transaction:
         """Fetch MTN's record and, if successful, check it against your own order."""
         transaction = self.get_payment(reference_id)
-        if transaction.status is Status.SUCCESSFUL:
-            try:
-                same_amount = to_decimal(transaction.amount or "") == to_decimal(amount)
-            except ValueError:
-                same_amount = False
-            if not same_amount:
-                raise VerificationError("amount mismatch")
-            if transaction.currency != currency:
-                raise VerificationError("currency mismatch")
-            if transaction.external_id != external_id:
-                raise VerificationError("external_id mismatch")
+        _verify_transaction(
+            transaction, external_id=external_id, amount=amount, currency=currency
+        )
         return transaction
 
     def notify(self, reference_id: str, message: str) -> None:
@@ -152,6 +161,16 @@ class _Transfers(_Product):
 
     def get_transfer(self, reference_id: str) -> Transaction:
         return self._get("/v1_0/transfer", reference_id)
+
+    def verify(
+        self, reference_id: str, *, external_id: str, amount: Amount, currency: str
+    ) -> Transaction:
+        """Fetch MTN's transfer record and verify it against your own order."""
+        transaction = self.get_transfer(reference_id)
+        _verify_transaction(
+            transaction, external_id=external_id, amount=amount, currency=currency
+        )
+        return transaction
 
 
 class Disbursements(_Transfers):

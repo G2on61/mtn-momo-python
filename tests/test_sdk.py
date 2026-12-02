@@ -222,6 +222,18 @@ def test_transfer(api, cls):
     assert product.get_transfer(REF).status is Status.SUCCESSFUL
 
 
+def test_transfer_verify_matches_and_rejects(api):
+    url = f"{SANDBOX_BASE_URL}/disbursement/v1_0/transfer"
+    api.get(f"{url}/{REF}", json=record(amount="5", externalId="T1"))
+    product = Disbursements(config())
+    transaction = product.verify(REF, external_id="T1", amount=Decimal("5.00"), currency="EUR")
+    assert transaction.status is Status.SUCCESSFUL
+
+    api.get(f"{url}/{REF}", json=record(amount="6", externalId="T1"))
+    with pytest.raises(VerificationError, match="amount mismatch"):
+        product.verify(REF, external_id="T1", amount=Decimal("5.00"), currency="EUR")
+
+
 def test_refund(api):
     url = f"{SANDBOX_BASE_URL}/disbursement/v1_0/refund"
     api.post(url, status=202)

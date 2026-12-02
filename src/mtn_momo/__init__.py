@@ -15,7 +15,7 @@ from .products import Collections, Disbursements, Remittances, new_reference_id
 from .reconcile import Reconciled, reconcile
 from .sandbox import SandboxCredentials, provision_sandbox_user
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "APIError",
