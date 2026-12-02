@@ -7,6 +7,7 @@ Ce projet n'est ni affilié à MTN, ni approuvé par MTN.
 - Jeton mis en cache et renouvelé automatiquement
 - Nouvelles tentatives avec le même `X-Reference-Id`, pour ne pas créer de second paiement
 - Callbacks traités comme non fiables et vérifiés auprès de MTN
+- Vérification des collections et transferts (montant, devise, `externalId`)
 - Réconciliation des transactions en attente
 
 ## Installation
